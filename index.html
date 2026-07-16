@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quito Coffee Roasters - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Encabezado y Navegación -->
+    <header class="header">
+        <div class="header-container">
+            <h1 class="logo">☕ Quito Coffee Roasters</h1>
+            <nav class="nav" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="#hero">Inicio</a></li>
+                    <li><a href="#catalogo">Catálogo</a></li>
+                    <li><a href="#pedido">Tu Pedido</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Sección 1: Hero y Presentación (APIs) -->
+        <section id="hero" class="hero" aria-labelledby="hero-title">
+            <div class="hero-content">
+                <h2 id="hero-title">Café de especialidad tostado en el corazón de Quito</h2>
+                <p class="hero-subtitle">Descubre una experiencia sensorial única con granos seleccionados con pasión.</p>
+                
+                <!-- Widgets dinámicos -->
+                <div class="widgets-container">
+                    <!-- Clima widget -->
+                    <div class="widget" id="clima-widget" aria-live="polite">
+                        <h3>Clima en Quito ⛅</h3>
+                        <div id="clima-loading" class="spinner"></div>
+                        <p id="clima-datos" class="hidden">Cargando clima...</p>
+                    </div>
+
+                    <!-- Frase widget -->
+                    <div class="widget" id="frase-widget" aria-live="polite">
+                        <h3>Inspiración del día ✨</h3>
+                        <div id="frase-loading" class="spinner"></div>
+                        <blockquote id="frase-texto" class="hidden">Cargando frase...</blockquote>
+                        <cite id="frase-autor" class="hidden"></cite>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 2: Catálogo de Cafés -->
+        <section id="catalogo" class="catalogo-section" aria-labelledby="catalogo-title">
+            <h2 id="catalogo-title">Nuestros Cafés de Especialidad</h2>
+            
+            <!-- Buscador y Filtros -->
+            <div class="filtros-container">
+                <input type="text" id="buscar-cafe" placeholder="Buscar por nombre..." aria-label="Buscar café por nombre">
+                <select id="filtrar-origen" aria-label="Filtrar por origen de café">
+                    <option value="todos">Todos los orígenes</option>
+                    <option value="Ecuador">Ecuador</option>
+                    <option value="Colombia">Colombia</option>
+                    <option value="Brasil">Brasil</option>
+                    <option value="Etiopía">Etiopía</option>
+                </select>
+            </div>
+
+            <!-- Grilla de productos -->
+            <div id="productos-grid" class="productos-grid">
+                <!-- Se renderiza dinámicamente -->
+            </div>
+        </section>
+
+        <!-- Sección 3: Calculadora de Pedido -->
+        <section id="pedido" class="pedido-section" aria-labelledby="pedido-title">
+            <h2 id="pedido-title">Calculadora de Pedido</h2>
+            <div class="pedido-container">
+                <!-- Carrito de compras -->
+                <div class="carrito" aria-live="polite">
+                    <h3>Tu Pedido</h3>
+                    <ul id="carrito-items" class="carrito-items">
+                        <li class="carrito-vacio">El carrito está vacío. Agrega algún café del catálogo.</li>
+                    </ul>
+                </div>
+
+                <!-- Detalle del costo y despacho -->
+                <div class="calculadora-checkout">
+                    <h3>Detalles de Entrega</h3>
+                    <div class="form-group">
+                        <label for="zona-entrega">Zona de entrega en Quito:</label>
+                        <select id="zona-entrega">
+                            <option value="Norte">Norte ($2.50)</option>
+                            <option value="Centro" selected>Centro ($1.80)</option>
+                            <option value="Sur">Sur ($3.00)</option>
+                            <option value="Valles">Valles ($3.50)</option>
+                        </select>
+                    </div>
+
+                    <div class="resumen-valores">
+                        <p>Subtotal: <span id="resumen-subtotal">$0.00</span></p>
+                        <p>Envío: <span id="resumen-envio">$1.80</span></p>
+                        <hr>
+                        <p class="total-destacado">Total a Pagar: <span id="resumen-total">$0.00</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 4: Formulario de Contacto -->
+        <section id="contacto" class="contacto-section" aria-labelledby="contacto-title">
+            <h2 id="contacto-title">Contáctanos</h2>
+            <form id="formulario-contacto" class="formulario" novalidate>
+                <div class="form-group">
+                    <label for="nombre">Nombre Completo *</label>
+                    <input type="text" id="nombre" required>
+                    <span class="error-msg" id="error-nombre"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Correo Electrónico *</label>
+                    <input type="email" id="email" required>
+                    <span class="error-msg" id="error-email"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="telefono">Teléfono *</label>
+                    <input type="tel" id="telefono" required>
+                    <span class="error-msg" id="error-telefono"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="mensaje">Mensaje *</label>
+                    <textarea id="mensaje" rows="4" required></textarea>
+                    <span class="error-msg" id="error-mensaje"></span>
+                </div>
+
+                <button type="submit" class="btn-submit">Enviar Mensaje</button>
+                <div id="form-success" class="form-success-msg hidden">¡Mensaje enviado con éxito! Nos comunicaremos contigo pronto.</div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Sección 5: Footer Informativo -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-info">
+                <h4>Quito Coffee Roasters</h4>
+                <p>📍 Centro Histórico de Quito, Ecuador</p>
+                <p>📞 +593 999 999 999</p>
+                <p>🕒 Lun a Sáb: 08:00 AM - 08:00 PM</p>
+            </div>
+            <div class="footer-socials">
+                <h4>Síguenos</h4>
+                <a href="#" aria-label="Facebook">Facebook</a> | 
+                <a href="#" aria-label="Instagram">Instagram</a> | 
+                <a href="#" aria-label="WhatsApp">WhatsApp</a>
+            </div>
+        </div>
+        <div class="footer-credits">
+            <p>&copy; 2026 Quito Coffee Roasters. Desarrollado por Beatriz Torres.</p>
+        </div>
+    </footer>
+
+    <!-- JS Módulos -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
